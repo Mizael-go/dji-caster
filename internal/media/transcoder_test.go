@@ -51,4 +51,9 @@ func TestTranscodeArgsEncodeOpusForWebrtc(t *testing.T) {
 			t.Errorf("argument manquant pour WebRTC : %q dans %q", want, args)
 		}
 	}
+	// Le nombre de canaux suit la source : forcer -ac 2 sur un micro mono
+	// duplique le signal et perd 3 dB de niveau (mesuré).
+	if slices.Contains(transcodeArgs("rtsp://in", "rtmp://out"), "-ac") {
+		t.Error("-ac ne doit pas être forcé : garder le canal natif de la source")
+	}
 }

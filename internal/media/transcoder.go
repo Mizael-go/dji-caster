@@ -258,14 +258,17 @@ func transcodeArgs(input, output string) []string {
 		"-r", "30",
 		"-fps_mode", "cfr",
 		// Audio : Opus est le seul codec transmis par WebRTC. On l'encode
-		// directement depuis la source (et non depuis une copie AAC
-		// intermédiaire) : l'AAC→Opus en deux passes était la cause du son
-		// dégradé. 48 kHz stéréo, 160 kb/s, profil « audio » (meilleure
-		// qualité que « lowdelay » à ce débit), trames de 20 ms (défaut WebRTC).
+		// directement depuis la source, dans la même passe que la vidéo.
+		// Mesure (signal large bande comparé à la source après transport) : le
+		// ré-encodage est transparent (~0,94 de corrélation, comme la source
+		// directe). On ne force PAS le nombre de canaux : un micro mono (caméra
+		// DJI, téléphone) dupliqué en stéréo par -ac 2 perdait 3 dB de niveau et
+		// gaspillait du débit. On garde donc le canal natif de la source.
+		// 48 kHz, 160 kb/s, profil « audio » (meilleur que « lowdelay » à ce
+		// débit pour de la musique/voix), trames de 20 ms (défaut WebRTC).
 		"-c:a", "libopus",
 		"-b:a", "160k",
 		"-ar", "48000",
-		"-ac", "2",
 		"-application", "audio",
 		"-frame_duration", "20",
 		// async=1 rattrape les trous/chevauchements de l'audio source en

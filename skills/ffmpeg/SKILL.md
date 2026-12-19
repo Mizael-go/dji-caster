@@ -40,7 +40,7 @@ ffmpeg -hide_banner -nostdin -loglevel warning -nostats -progress pipe:1 -stats_
   -x264-params rc-lookahead=0:sync-lookahead=0:repeat-headers=1:keyint=30:min-keyint=30:scenecut=0 \
   -force_key_frames 'expr:gte(t,n_forced*1)' \
   -b:v 6M -maxrate 6M -bufsize 6M -r 30 -fps_mode cfr \
-  -c:a libopus -b:a 160k -ar 48000 -ac 2 -application audio -frame_duration 20 \
+  -c:a libopus -b:a 160k -ar 48000 -application audio -frame_duration 20 \
   -af aresample=async=1 \
   -flush_packets 1 -muxdelay 0 -muxpreload 0 \
   -f flv rtmp://127.0.0.1:1935/live/dji-webrtc
@@ -54,7 +54,8 @@ silencieusement ignoré par le navigateur, et MediaMTX ne convertit aucun codec.
 - La vidéo **et** l'audio sont réencodés dans le même ffmpeg, directement
   depuis la source. Ne jamais réintroduire de copie AAC intermédiaire : c'est
   l'enchaînement AAC → copie AAC → Opus qui dégradait le son (DJC-TASK-016).
-- L'Opus est encodé en 48 kHz stéréo, 160 kb/s, `-application audio` (meilleure
+- L'Opus est encodé en 48 kHz, 160 kb/s, au nombre de canaux natif de la source
+  (forcer `-ac 2` sur un micro mono perdait 3 dB), `-application audio` (meilleure
   qualité que `lowdelay` à ce débit), trames de 20 ms (défaut WebRTC).
 - FFmpeg accepte l'Opus dans le conteneur FLV utilisé pour publier sur
   MediaMTX (vérifié : `2 tracks (H264, Opus)`).

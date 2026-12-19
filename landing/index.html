@@ -280,7 +280,7 @@
   -c:v libx264 -preset ultrafast -tune zerolatency \
   -g 30 -keyint_min 30 -bf 0 -fps_mode cfr \
   -b:v 6M -maxrate 6M -bufsize 6M \
-  -c:a libopus -b:a 160k -ar 48000 -ac 2 \
+  -c:a libopus -b:a 160k -ar 48000 \
   -application audio -frame_duration 20 \
   -flush_packets 1 -f flv \
   rtmp://127.0.0.1:1935/live/dji-webrtc</code></pre>
